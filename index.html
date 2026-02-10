@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Discovery App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header với toggle chế độ sáng/tối -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <h1>Movie Discovery</h1>
+            </div>
+            <div class="header-controls">
+                <div class="theme-toggle">
+                    <span class="theme-label">Chế độ tối</span>
+                    <label class="switch">
+                        <input type="checkbox" id="themeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar với bộ lọc -->
+            <aside class="sidebar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm phim...">
+                </div>
+                
+                <div class="filters">
+                    <h3><i class="fas fa-filter"></i> Bộ lọc thể loại</h3>
+                    <div class="filter-options" id="genreFilter">
+                        <!-- Các checkbox thể loại sẽ được tạo tự động bằng JS -->
+                    </div>
+                    <button id="clearFilters" class="btn-clear">
+                        <i class="fas fa-times"></i> Xóa bộ lọc
+                    </button>
+                </div>
+                
+                <div class="stats">
+                    <h3><i class="fas fa-chart-bar"></i> Thống kê</h3>
+                    <div class="stats-content">
+                        <p>Tổng số phim: <span id="totalMovies">0</span></p>
+                        <p>Đang hiển thị: <span id="displayedMovies">0</span></p>
+                        <p>Thể loại có sẵn: <span id="availableGenres">0</span></p>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> Hướng dẫn</h3>
+                    <ul>
+                        <li>Chọn thể loại để lọc phim</li>
+                        <li>Tìm kiếm theo tên phim</li>
+                        <li>Nhấn vào thẻ phim để xem chi tiết</li>
+                        <li>Chuyển đổi chế độ sáng/tối ở góc trên</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Khu vực hiển thị chính với danh sách phim -->
+            <main class="movie-grid">
+                <div class="grid-header">
+                    <h2 id="gridTitle">Tất cả phim</h2>
+                    <div class="sort-options">
+                        <select id="sortSelect">
+                            <option value="year-desc">Năm phát hành (Mới nhất)</option>
+                            <option value="year-asc">Năm phát hành (Cũ nhất)</option>
+                            <option value="title-asc">Tên A-Z</option>
+                            <option value="title-desc">Tên Z-A</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="movies-container" id="moviesContainer">
+                    <!-- Các thẻ phim sẽ được tạo tự động bằng JS -->
+                </div>
+                
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-film"></i>
+                    <h3>Không tìm thấy phim phù hợp</h3>
+                    <p>Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <!-- Tìm phần footer trong index.html và thêm dòng này -->
+        <footer class="footer">
+            <p>Movie Discovery App &copy; 2026 - Đề thi EG04 - Lập trình Web</p>
+            <p class="student-info">Sinh viên thực hiện: Trần Trung Chiến - Mã SV: 231A010388</p>
+            <p><a href="images/ketquabaitap30.jpg" target="_blank" style="color: #3498db; text-decoration: none;">
+        <i class="fas fa-image"></i> Xem ảnh kết quả Bài tập 30
+            </a></p>
+        </footer>
+    </div>
+
+    <!-- Modal hiển thị chi tiết phim -->
+    <div class="modal-overlay" id="movieModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Nội dung modal sẽ được điền bằng JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
